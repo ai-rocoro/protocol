@@ -1,0 +1,2 @@
+- 在 JSON Schema 中，使用相对路径作为 `$id` 可以提高模式的可移植性，避免对特定域名的硬编码依赖。
+- 修复了 `schemas/response.schema.json` 中的 `$id` 字段。

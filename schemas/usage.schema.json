@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "usage.schema.json",
+  "title": "Usage Record",
+  "description": "LLM API 用量记录格式 v1.0",
+  "type": "object",
+  "required": ["record_id", "timestamp", "consumer", "provider", "model", "usage", "cost"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "JSON Schema 引用"
+    },
+    "record_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "唯一记录 ID"
+    },
+    "timestamp": {
+      "type": "integer",
+      "description": "Unix 时间戳（秒）",
+      "minimum": 0
+    },
+    "consumer": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{40}$",
+      "description": "消费者钱包地址"
+    },
+    "provider": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{40}$",
+      "description": "Provider 钱包地址"
+    },
+    "model": {
+      "type": "string",
+      "description": "使用的模型",
+      "examples": ["claude-3-opus", "gpt-4-turbo"]
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "关联的请求 ID"
+    },
+    "usage": {
+      "type": "object",
+      "description": "Token 使用量",
+      "required": ["prompt_tokens", "completion_tokens", "total_tokens"],
+      "properties": {
+        "prompt_tokens": {
+          "type": "integer",
+          "description": "输入 tokens",
+          "minimum": 0
+        },
+        "completion_tokens": {
+          "type": "integer",
+          "description": "输出 tokens",
+          "minimum": 0
+        },
+        "total_tokens": {
+          "type": "integer",
+          "description": "总计 tokens",
+          "minimum": 0
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "description": "费用信息",
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": {
+          "type": "string",
+          "description": "费用金额",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "currency": {
+          "type": "string",
+          "description": "货币类型",
+          "enum": ["SHARE", "USD"]
+        }
+      }
+    },
+    "minting": {
+      "type": "object",
+      "description": "铸造信息",
+      "properties": {
+        "coefficient": {
+          "type": "string",
+          "description": "铸造系数"
+        },
+        "share_minted": {
+          "type": "string",
+          "description": "铸造的 SHARE 数量",
+          "pattern": "^[0-9]+(\\.[0-9]+)?$"
+        },
+        "provider_share": {
+          "type": "string",
+          "description": "Provider 获得的 SHARE"
+        },
+        "treasury_share": {
+          "type": "string",
+          "description": "Treasury 获得的 SHARE"
+        },
+        "liquidity_share": {
+          "type": "string",
+          "description": "Liquidity 获得的 SHARE"
+        }
+      }
+    },
+    "settlement": {
+      "type": "object",
+      "description": "结算信息",
+      "properties": {
+        "tx_hash": {
+          "type": "string",
+          "pattern": "^0x[a-fA-F0-9]{64}$",
+          "description": "链上交易哈希"
+        },
+        "block_number": {
+          "type": "string",
+          "description": "区块号",
+          "pattern": "^[0-9]+$"
+        },
+        "status": {
+          "type": "string",
+          "description": "结算状态",
+          "enum": ["pending", "confirmed", "failed"]
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "结算时间戳"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "可选元数据",
+      "properties": {
+        "duration_ms": {
+          "type": "integer",
+          "description": "请求处理时长（毫秒）"
+        },
+        "finish_reason": {
+          "type": "string",
+          "description": "完成原因"
+        },
+        "stream": {
+          "type": "boolean",
+          "description": "是否流式请求"
+        },
+        "user_agent": {
+          "type": "string",
+          "description": "客户端 User-Agent"
+        },
+        "ip_hash": {
+          "type": "string",
+          "description": "客户端 IP 哈希（隐私保护）"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
