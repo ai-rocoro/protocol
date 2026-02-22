@@ -548,26 +548,31 @@ data: [DONE]
 
 | 错误码 | 名称 | 描述 | HTTP 状态 | 处理方式 |
 |--------|------|------|-----------|----------|
-| **1xxx** | **请求错误** | | | |
+| **1xxx** | **请求错误** | 客户端发起的请求存在问题 | | |
+| 1000 | REQUEST_GENERIC_ERROR | 通用请求错误 | 400 | 返回错误，不收费 |
 | 1001 | INVALID_REQUEST | 无效请求格式 | 400 | 返回错误，不收费 |
 | 1002 | INVALID_SIGNATURE | 签名验证失败 | 401 | 返回错误，不收费 |
 | 1003 | INSUFFICIENT_BALANCE | 余额不足 | 402 | 提示充值 |
 | 1004 | MODEL_NOT_FOUND | 模型不存在 | 404 | 返回可用模型列表 |
 | 1005 | VERSION_MISMATCH | 版本不兼容 | 400 | 返回支持的版本 |
-| **2xxx** | **Provider 错误** | | | |
+| **2xxx** | **Provider 错误** | Provider 节点在处理请求时发生错误 | | |
+| 2000 | PROVIDER_GENERIC_ERROR | Provider 通用错误 | 500 | 重试其他 Provider |
 | 2001 | PROVIDER_UNAVAILABLE | Provider 不可用 | 503 | 重试其他 Provider |
 | 2002 | PROVIDER_BUSY | Provider 繁忙 | 503 | 重试其他 Provider |
 | 2003 | PROVIDER_TIMEOUT | Provider 超时 | 504 | 重试，记录 Provider |
 | 2004 | PROVIDER_ERROR | Provider 内部错误 | 500 | 重试其他 Provider |
-| **3xxx** | **LLM 服务错误** | | | |
+| **3xxx** | **LLM 服务错误** | 后端 LLM 模型服务返回的错误 | | |
+| 3000 | LLM_GENERIC_ERROR | LLM 服务通用错误 | 500 | 返回错误，不收费 |
 | 3001 | LLM_API_ERROR | LLM API 调用失败 | 500 | 返回错误，不收费 |
 | 3002 | LLM_RATE_LIMIT | LLM 速率限制 | 429 | 等待后重试 |
 | 3003 | LLM_CONTENT_FILTER | 内容过滤触发 | 400 | 返回过滤原因 |
-| **4xxx** | **结算错误** | | | |
+| **4xxx** | **结算错误** | 支付、质押或惩罚相关的结算错误 | | |
+| 4000 | SETTLEMENT_GENERIC_ERROR | 结算通用错误 | 500 | 记录日志，稍后重试 |
 | 4001 | SETTLEMENT_FAILED | 链上结算失败 | 500 | 记录日志，稍后重试 |
 | 4002 | STAKING_INSUFFICIENT | 质押不足 | 403 | 提示增加质押 |
 | 4003 | PENALTY_APPLIED | 已应用惩罚 | 403 | 返回惩罚详情 |
-| **5xxx** | **网络错误** | | | |
+| **5xxx** | **网络错误** | P2P 网络或连接层面的错误 | | |
+| 5000 | NETWORK_GENERIC_ERROR | 网络通用错误 | 503 | 重试连接 |
 | 5001 | NETWORK_ERROR | 网络连接失败 | 503 | 重试连接 |
 | 5002 | DHT_ERROR | DHT 查询失败 | 503 | 重试查询 |
 | 5003 | RELAY_ERROR | Relay 连接失败 | 503 | 尝试直连或其他 Relay |
